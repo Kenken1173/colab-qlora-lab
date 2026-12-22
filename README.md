@@ -4,6 +4,9 @@ Google Colab（L4 / A100）上で **QLoRA（Quantized Low-Rank Adaptation）** �
 
 ベースモデルには **`Qwen/Qwen2.5-7B-Instruct`**、ライブラリには Hugging Face 標準スタック（`transformers` / `bitsandbytes` / `peft` / `trl` / `datasets` / `accelerate`）を使用しています。
 
+> **まず読む：図解付き QLoRA 仕組み解説ガイド → [`docs/qlora_guide.md`](docs/qlora_guide.md)**
+> Full FT / LoRA / QLoRA の VRAM 内訳比較、NF4・二重量子化・オンザフライ復元、LoRA 行列分解と `Qwen2.5-7B` の具体テンソル形状、SFT 損失・省メモリ技術、アダプタ再ロード／マージの違いを Mermaid 図解とノートブック対応表つきで解説しています。ノートブックを実行する前後でぜひ参照してください。
+
 ---
 
 ## 学習ゴール
@@ -24,6 +27,8 @@ Google Colab（L4 / A100）上で **QLoRA（Quantized Low-Rank Adaptation）** �
 
 ```text
 colab-qlora-lab/
+├── docs/
+│   └── qlora_guide.md               # 図解付き QLoRA 仕組み解説ガイド（まず読む）
 ├── notebooks/
 │   └── 01_qlora_walkthrough.ipynb   # 日本語解説付き QLoRA 実践ウォークスルー
 ├── data/
