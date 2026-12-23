@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph FullFT["Full Fine-Tuning (約 110〜125 GB)"]
+        F1["ベース重み BF16: 約 15 GB (全層を更新)"]
+        F2["勾配 BF16/FP32: 約 15〜30 GB"]
+        F3["AdamW 状態 + マスター重み FP32: 約 90 GB"]
+        F4["活性化値: 数 GB〜十数 GB"]
+        F1 --> F2 --> F3 --> F4
+    end
+
+    subgraph LoRA["LoRA (約 20〜24 GB)"]
+        L1["ベース重み BF16: 約 15 GB (凍結)"]
+        L2["LoRA 重み (0.53%): 約 0.16 GB (更新)"]
+        L3["LoRA の勾配 + AdamW: 約 0.6 GB"]
+        L4["活性化値 (Grad Ckpt): 約 3〜6 GB"]
+        L1 --> L2 --> L3 --> L4
+    end
+
+    subgraph QLoRA["QLoRA (約 8〜11 GB)"]
+        Q1["ベース重み 4bit NF4: 約 5.5 GB (凍結)"]
+        Q2["LoRA 重み (0.53%): 約 0.16 GB (更新)"]
+        Q3["LoRA の勾配 + 8bit Paged AdamW: 約 0.25 GB"]
+        Q4["活性化値 (Grad Ckpt): 約 2〜5 GB"]
+        Q1 --> Q2 --> Q3 --> Q4
+    end

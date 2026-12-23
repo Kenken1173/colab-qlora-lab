@@ -1,0 +1,6 @@
+flowchart LR
+    VRAM["VRAM 上のベース重み W0 (4bit NF4 凍結)"] -->|"順伝播・逆伝播の直前にブロック単位で復元"| DEQUANT["一時復元 W0_bf16 (bfloat16)"]
+    X["入力活性化 x (bfloat16)"] --> MATMUL["行列積 y = W0_bf16 * x (Tensor Core)"]
+    DEQUANT --> MATMUL
+    MATMUL --> OUT["出力 y (bfloat16)"]
+    DEQUANT -.->|"計算が終わったら即破棄"| FREE["VRAM を占有しない"]

@@ -1,0 +1,20 @@
+flowchart TD
+    IN["層入力 (hidden_size=3584)"] --> NORM1["RMSNorm"]
+    NORM1 --> ATTN_Q["q_proj: 3584 → 3584 (+LoRA)"]
+    NORM1 --> ATTN_K["k_proj: 3584 → 512 (+LoRA / GQA)"]
+    NORM1 --> ATTN_V["v_proj: 3584 → 512 (+LoRA / GQA)"]
+    ATTN_Q --> SDPA["Scaled Dot-Product Attention"]
+    ATTN_K --> SDPA
+    ATTN_V --> SDPA
+    SDPA --> ATTN_O["o_proj: 3584 → 3584 (+LoRA)"]
+    ATTN_O --> RES1["残差接続 (+)"]
+    IN --> RES1
+    RES1 --> NORM2["RMSNorm"]
+    NORM2 --> MLP_G["gate_proj: 3584 → 18944 (+LoRA)"]
+    NORM2 --> MLP_U["up_proj: 3584 → 18944 (+LoRA)"]
+    MLP_G --> SILU["SiLU * Elementwise Mul"]
+    MLP_U --> SILU
+    SILU --> MLP_D["down_proj: 18944 → 3584 (+LoRA)"]
+    MLP_D --> RES2["残差接続 (+)"]
+    RES1 --> RES2
+    RES2 --> OUT["層出力 (hidden_size=3584)"]
