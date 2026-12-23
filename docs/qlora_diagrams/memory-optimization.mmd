@@ -1,0 +1,10 @@
+flowchart LR
+    subgraph GC["Gradient Checkpointing (活性化メモリ削減)"]
+        G1["順伝播: 中間の活性化値を捨て、各層の境界だけ保存"] --> G2["逆伝播: 必要な区間だけオンデマンド再計算"]
+        G2 --> G3["計算時間は約 20% 増 / 活性化 VRAM は大幅削減"]
+    end
+
+    subgraph PA["Paged AdamW 8bit (オプティマイザ最適化)"]
+        P1["AdamW の 1次・2次モーメントを 8bit 量子化"] --> P2["VRAM 逼迫時は CPU RAM へ自動ページアウト"]
+        P2 --> P3["更新時に GPU へ戻し OOM スパイクを防止"]
+    end

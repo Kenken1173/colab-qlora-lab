@@ -1,0 +1,6 @@
+flowchart LR
+    JSONL["messages 形式 JSONL (system / user / assistant)"] --> TMPL["tokenizer.apply_chat_template()"]
+    TMPL --> CHATML["ChatML 文字列 (im_start / im_end 特殊トークン付与)"]
+    CHATML --> TOK["トークナイズ → input_ids (長さ ≦ MAX_LENGTH=1024)"]
+    TOK --> MODEL["Qwen2.5-7B (4bit + LoRA) 順伝播"]
+    MODEL --> LOSS["Next-Token Cross-Entropy Loss 計算"]

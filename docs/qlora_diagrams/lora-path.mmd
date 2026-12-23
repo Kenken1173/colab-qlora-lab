@@ -1,0 +1,9 @@
+flowchart LR
+    X["入力 x: [batch, seq, 3584]"] --> BASE["凍結ベース重み W0: [3584 x 3584] (4bit NF4 / 12.8M params)"]
+    X --> LORA_A["学習可能 A: [3584 → 16] (57,344 params / Kaiming ランダム初期化)"]
+    LORA_A --> DROP["LoRA Dropout (p=0.05)"]
+    DROP --> LORA_B["学習可能 B: [16 → 3584] (57,344 params / ゼロ初期化)"]
+    LORA_B --> SCALE["スケーリング: alpha / r = 32 / 16 = 2.0"]
+    BASE --> ADD["加算 (+)"]
+    SCALE --> ADD
+    ADD --> H["出力 h: [batch, seq, 3584]"]

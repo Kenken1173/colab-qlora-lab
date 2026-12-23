@@ -1,0 +1,15 @@
+flowchart LR
+    ADAPTER["保存済み LoRA アダプタ (adapter_model.safetensors: 約 80〜160 MB)"]
+
+    subgraph Dynamic["パターン A: 動的ロード (開発・評価・マルチアダプタ)"]
+        B4["ベースモデル (4bit NF4)"] --> PEFT["PeftModel.from_pretrained()"]
+        ADAPTER --> PEFT
+        PEFT --> INF1["4bit ベース + LoRA 並列計算で推論"]
+    end
+
+    subgraph Merge["パターン B: 重みマージ (本番推論エンジン向け)"]
+        B16["ベースモデル (BF16 / FP16 非量子化)"] --> PEFT16["PeftModel.from_pretrained()"]
+        ADAPTER --> PEFT16
+        PEFT16 --> MERGE["merge_and_unload(): W_merged = W0 + (alpha/r) * B * A"]
+        MERGE --> EXPORT["単一モデル保存 → vLLM / Ollama / GGUF 等で高速推論"]
+    end
