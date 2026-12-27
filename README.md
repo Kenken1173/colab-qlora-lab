@@ -42,35 +42,22 @@ colab-qlora-lab/
 
 ---
 
-## プライベートリポジトリを Google Colab で開く手順
-
-このリポジトリは **Private リポジトリ** のため、Google Colab の GitHub 連携機能を使って開きます。
+## Google Colab で実行する
 
 ### Step 1: ノートブックを Colab で開く
 
-1. [Google Colab](https://colab.research.google.com/) を開く
-2. 上部メニューまたは起動画面で **「GitHub」** タブを選択
-3. **「プライベート リポジトリを含める」** にチェックを入れ、GitHub の OAuth 認証を許可する
-4. リポジトリ欄に `Kenken1173/colab-qlora-lab`（またはリポジトリ URL）を入力し、ブランチ `main` を選択
-5. `notebooks/01_qlora_walkthrough.ipynb` をクリックして開く
+[QLoRA ウォークスルーを Colab で開く](https://colab.research.google.com/github/Kenken1173/colab-qlora-lab/blob/main/notebooks/01_qlora_walkthrough.ipynb)
 
 ### Step 2: GPU ランタイムを選択する
 
 1. Colab 上部メニュー **「ランタイム」→「ランタイムのタイプを変更」** を開く
 2. ハードウェア アクセラレータで **L4 GPU（推奨）** または **A100 GPU** を選択して保存
 
-### Step 3: `data/` ファイルを Colab セッションへ取り込む
+### Step 3: データを読み込む
 
-Colab で GitHub からノートブックを直接開くと、ノートブック単体のみがロードされ `data/train.jsonl` / `data/eval.jsonl` は自動配置されません。ノートブック内の **セクション 3** は以下のいずれかの方法で自動的にデータを取り込めます。
+ノートブックの **セクション 3** を実行します。`train.jsonl` と `eval.jsonl` がローカルに揃っておらず、クローン先も存在しない場合は、公開リポジトリの `main` を自動でクローンします。GitHub のトークンは不要です。
 
-- **方法 A（おすすめ・Colab Secrets 利用）**
-  1. GitHub で `Kenken1173/colab-qlora-lab` の読み取り権限（Fine-grained PAT の `Contents: Read-only` など）を持つ Personal Access Token を発行
-  2. Colab 左サイドバーの **鍵アイコン（シークレット / Secrets）** を開き、名前 `GITHUB_TOKEN` でトークンを登録して「ノートブックからのアクセス」を ON にする
-  3. セクション 3 のセルを実行すると、自動的にリポジトリを浅くクローン（`--depth 1`）して `data/` を読み込みます
-- **方法 B（対話入力）**
-  - Secrets 未設定のままセクション 3 を実行すると、`getpass` プロンプトで PAT 入力を求められます（画面やエラーログにトークンは出力されません）
-- **方法 C（手動アップロード）**
-  - Colab 左サイドバーのフォルダアイコンから `data` フォルダを作成し、`data/train.jsonl` と `data/eval.jsonl` を直接アップロードしてからセクション 3 を実行します
+手動で用意する場合は、Colab のファイルパネルで `data/` フォルダを作成し、[train.jsonl](data/train.jsonl) と [eval.jsonl](data/eval.jsonl) をアップロードしてからセクション 3 を実行してください。
 
 ---
 
